@@ -1,7 +1,23 @@
-// 1. Random .ogg Music Player
-const playlist = ["1.ogg", "2.ogg", "3.ogg"];
+// 1. Random Music Player (Plays once at low volume, then stays quiet)
+const playlist = [
+  "deadbyday-pothead2.mp3",
+  "gameovershop-pothead2.mp3",
+  "multicolored-pothead2.mp3",
+  "outergloom-pothead1.mp3",
+  "outergloomskiphalf-pothead1.mp3",
+  "psychedelic-pothead2.mp3",
+  "titlescreen-pothead1.mp3",
+  "titletheme-pothead2.mp3",
+  "twistedreality-pothead2.mp3",
+  "waveclearshop-pothead2.mp3",
+  "weaponshop-pothead2.mp3"
+];
 const selectedTrack = playlist[Math.floor(Math.random() * playlist.length)];
 const audio = document.getElementById("bgm");
+const maxMusicVolume = 0.30; // 30% max volume so it won't blast ears (0.0 to 1.0)
+
+audio.loop = false;
+audio.volume = maxMusicVolume;
 audio.src = "music/" + selectedTrack;
 
 // 2. Build Segmented VGUI Progress Blocks (24 blocks per track)
@@ -107,7 +123,7 @@ let filesNeeded = 0;
 
 window.GameDetails = function(servername, serverurl, mapname, maxplayers, steamid, gamemode, volume) {
   if (typeof volume === "number") {
-    audio.volume = volume;
+    audio.volume = Math.max(0, Math.min(1, volume * maxMusicVolume));
   }
 
   // Reveal and populate top-left GMod server info
@@ -140,6 +156,7 @@ window.SetFilesNeeded = function(needed) {
   }
 };
 
+// Fires for every real FastDL / server file GMod downloads
 window.DownloadingFile = function(fileName) {
   setLayoutMode("downloading");
   statusText.textContent = "Verifying and downloading resources...";
@@ -147,6 +164,7 @@ window.DownloadingFile = function(fileName) {
   animateSubBar(2);
 };
 
+// Fires for real Workshop addons, mounting, client info, and Lua startup
 window.SetStatusChanged = function(status) {
   clearInterval(fileAnimTimer);
 

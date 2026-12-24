@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Loading</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #000000;
+    color: #d8dee9;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: none;
+  }
+
+  /* Top-Left GMod Server Info Overlay */
+  .server-hud {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    z-index: 10;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  .map-thumb {
+    width: 64px;
+    height: 64px;
+    background-color: #16181f;
+    border: 1px solid #2b2f3b;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  .server-details {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-top: 1px;
+    color: #ffffff;
+    font-size: 15px;
+    line-height: 1.25;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Dynamic VGUI Window */
+  .vgui-window {
+    width: 380px;
+    background-color: #363a47;
+    border-top: 1px solid #5c6378;
+    border-left: 1px solid #5c6378;
+    border-right: 1px solid #1a1c23;
+    border-bottom: 1px solid #1a1c23;
+    box-shadow: 0 0 0 1px #000000;
+    padding: 6px 13px 14px 6px;
+  }
+
+  /* Move everything inside freely without touching the outer border */
+  .inner-content {
+    position: relative;
+    top: 0px;
+    left: 0px;
+  }
+
+  /* Title Bar */
+  .title-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 14px;
+    color: #c6ccd9;
+    font-size: 12px;
+  }
+
+  .sven-icon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+  }
+
+  /* Status Text */
+  .status-line {
+    color: #d8deeb;
+    font-size: 12px;
+    margin-bottom: 10px;
+    padding-left: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Sub-status (2-line file download info in dual-bar mode) */
+  .sub-status {
+    color: #d8deeb;
+    font-size: 11px;
+    line-height: 1.35;
+    margin-top: 12px;
+    margin-bottom: 8px;
+    padding-left: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Progress Bar + Cancel Button Row */
+  .controls-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 7px;
+  }
+
+  /* Inset VGUI Progress Track */
+  .progress-track {
+    flex: 1;
+    height: 25px;
+    background-color: #262934;
+    border-top: 1px solid #171920;
+    border-left: 1px solid #171920;
+    border-right: 1px solid #545b70;
+    border-bottom: 1px solid #545b70;
+    padding: 3px;
+    display: flex;
+    gap: 3px;
+    overflow: hidden;
+  }
+
+  /* Individual Segmented Blocks */
+  .block {
+    width: 8px;
+    height: 100%;
+    background-color: #c2e5ff;
+    flex-shrink: 0;
+    opacity: 0;
+  }
+
+  .block.active {
+    opacity: 1;
+  }
+
+  /* Classic VGUI Cancel Button */
+  .vgui-btn {
+    width: 74px;
+    height: 25px;
+    background-color: #363a47;
+    color: #dce1ed;
+    font-family: Tahoma, Arial, sans-serif;
+    font-size: 12px;
+    text-align: left;
+    padding-left: 8px;
+    border-top: 1px solid #5c6378;
+    border-left: 1px solid #5c6378;
+    border-right: 1px solid #1a1c23;
+    border-bottom: 1px solid #1a1c23;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .vgui-btn:active {
+    border-top: 1px solid #1a1c23;
+    border-left: 1px solid #1a1c23;
+    border-right: 1px solid #5c6378;
+    border-bottom: 1px solid #5c6378;
+    padding-top: 1px;
+    padding-left: 9px;
+  }
+
+  /* Etched VGUI Horizontal Divider Line */
+  .vac-divider {
+    margin-top: 12px;
+    margin-left: 7px;
+    border-top: 1px solid #1a1c23;
+    border-bottom: 1px solid #5c6378;
+  }
+
+  /* VAC Footer Section */
+  .vac-section {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 11px;
+    padding-left: 16px;
+    padding-bottom: 2px;
+  }
+
+  .vac-shield {
+    width: 28px;
+    height: 32px;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+  }
+
+  .vac-text {
+    color: #c6ccd9;
+    font-size: 11px;
+    line-height: 1.3;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Top-Left Server Info Block -->
+  <div class="server-hud hidden" id="server-hud">
+    <img class="map-thumb" id="map-thumb" src="" alt="" onerror="this.src='icon.png'">
+    <div class="server-details">
+      <div id="hud-server-name">Garry's Mod Server</div>
+      <div id="hud-map-name">gm_construct</div>
+      <div id="hud-gamemode">Sandbox</div>
+    </div>
+  </div>
+
+  <!-- Centered Sven Co-op VGUI Window -->
+  <div class="vgui-window">
+    <div class="inner-content">
+      <!-- Title Bar -->
+      <div class="title-bar">
+        <img class="sven-icon" src="icon.png" alt="">
+        <span>Loading</span>
+      </div>
+
+      <!-- Primary Status Line -->
+      <div class="status-line" id="status-text">Establishing network connection to server...</div>
+
+      <!-- Primary Bar Row -->
+      <div class="controls-row" id="primary-row">
+        <div class="progress-track" id="progress-track"></div>
+        <button class="vgui-btn" id="cancel-btn" onclick="cancelLoad()">Cancel</button>
+      </div>
+
+      <!-- Secondary File Download Section -->
+      <div id="download-section" class="hidden">
+        <div class="sub-status">
+          <div id="file-name-line">Downloading file '...'</div>
+          <div id="time-remaining">1 second remaining</div>
+        </div>
+        <div class="controls-row" id="secondary-row">
+          <div class="progress-track" id="file-track"></div>
+        </div>
+      </div>
+
+      <!-- VAC Secured Footer -->
+      <div id="vac-section" class="hidden">
+        <div class="vac-divider"></div>
+        <div class="vac-section">
+          <img class="vac-shield" src="vac.png" alt="">
+          <div class="vac-text">
+            <div>Note: This server is VAC-secured.</div>
+            <div>Cheating will result in a permanent ban.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm" autoplay loop></audio>
+  <script src="script.js"></script>
+</body>
+</html>

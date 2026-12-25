@@ -14,7 +14,7 @@ const playlist = [
 ];
 const selectedTrack = playlist[Math.floor(Math.random() * playlist.length)];
 const audio = document.getElementById("bgm");
-const maxMusicVolume = 0.50; // 50% max volume so it won't blast ears (0.0 to 1.0)
+const maxMusicVolume = 1.00; // 50% max volume so it won't blast ears (0.0 to 1.0)
 
 audio.loop = false;
 audio.volume = maxMusicVolume;

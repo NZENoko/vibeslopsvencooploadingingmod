@@ -1,20 +1,34 @@
 // 1. Random Music Player (Plays once at low volume, then stays quiet)
 const playlist = [
-  "aquaticmetal.mp3",
-  "bigbonusland.mp3",
-  "brushstrokeofgenius.mp3",
-  "cel8.mp3",
-  "ghosthouse.mp3",
-  "icanhasnyanners.mp3",
-  "katastrophe.mp3",
-  "koopakomeback.mp3",
-  "lucidbill.mp3",
-  "robotichandbag.mp3",
-  "subconsynths.mp3",
-  "subterranean.mp3",
-  "twilightcastle.mp3",
-  "worlddb.mp3",
-  "wubiandesert.mp3"
+//Pothead Zombies 1 and 2, first rotation of songs
+"deadbyday-pothead2.mp3",
+"gameovershop-pothead2.mp3",
+"multicolored-pothead2.mp3",
+"outergloom-pothead1.mp3",
+"outergloomskiphalf-pothead1.mp3",
+"psychedelic-pothead2.mp3",
+"titlescreen-pothead1.mp3",
+"titletheme-pothead2.mp3",
+"twistedreality-pothead2.mp3",
+"waveclearshop-pothead2.mp3",
+"weaponshop-pothead2.mp3"
+
+// Bullet Bill 3 OST, second rotation, from 2025
+//  "aquaticmetal.mp3",
+//  "bigbonusland.mp3",
+//  "brushstrokeofgenius.mp3",
+//  "cel8.mp3",
+//  "ghosthouse.mp3",
+//  "icanhasnyanners.mp3",
+//  "katastrophe.mp3",
+//  "koopakomeback.mp3",
+//  "lucidbill.mp3",
+//  "robotichandbag.mp3",
+//  "subconsynths.mp3",
+//  "subterranean.mp3",
+//  "twilightcastle.mp3",
+//  "worlddb.mp3",
+//  "wubiandesert.mp3"
 ];
 const selectedTrack = playlist[Math.floor(Math.random() * playlist.length)];
 const audio = document.getElementById("bgm");
